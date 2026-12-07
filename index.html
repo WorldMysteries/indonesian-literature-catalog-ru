@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог индонезийской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">6 разделов · 28 авторов · 36 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог индонезийской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Индонезии от древнеяванской кавьи до современного романа, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#id-old-javanese">Раздел I: Древнеяванская кавья и наследие Маджапахита</a>
+        <a href="#id-malay-hikayat">Раздел II: Малайская хроника и хикаят</a>
+        <a href="#id-classical-poetry">Раздел III: Гурундам, сайр и яванский ренессанс</a>
+        <a href="#id-awakening">Раздел IV: Пробуждение нации и роман «Балай Пустака»</a>
+        <a href="#id-modern-poetry">Раздел V: Поэзия XX века: от «Пуджангга Бару» до наших дней</a>
+        <a href="#id-modern-prose">Раздел VI: Современный индонезийский роман</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="id-old-javanese">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · IX–XIV века</p>
+          <h2 class="section-title">Древнеяванская кавья и наследие Маджапахита</h2>
+          <p class="section-desc">Санскритские сюжеты на древнеяванском языке, буддийская философия и придворная хроника: самые ранние вершины литературы Нусантары.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-anon-kakawin">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Неизвестный автор (Ява)</h3>
+                  <p class="author-role">Придворная традиция кавьи · <span class="tabular">IX в.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Анонимный поэт-кави, впервые пересказавший индийский эпос ямбическим размером на древнеяванском языке.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-ramayana-kakawin">
+                  <div class="work-row">
+                    <span class="work-code">ИД-01.01</span>
+                    <a class="work-link" href="./works/anon-kakawin-ramayana-kakawin.html">Рамаяна-кавин</a>
+                    <span class="work-meta">IX в. · Эпическая поэма (кавин)</span>
+                  </div>
+                  <p class="work-summary">Яванская поэтическая версия «Рамаяны» о похищении Ситы и походе Рамы на Ланку, вольно переработанная на основе санскритского образца.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-mpu-kanwa">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мпу Канва</h3>
+                  <p class="author-role">Придворный поэт эпохи Эрлангги · <span class="tabular">XI в.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт при дворе царя Эрлангги, автор первой крупной оригинальной кавьи на материале «Махабхараты».</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-arjunawiwaha">
+                  <div class="work-row">
+                    <span class="work-code">ИД-01.02</span>
+                    <a class="work-link" href="./works/mpu-kanwa-arjunawiwaha.html">Арджунавивага</a>
+                    <span class="work-meta">ок. 1030 · Эпическая поэма (кавин)</span>
+                  </div>
+                  <p class="work-summary">Поэма о подвиге аскета Арджуны, получившего от богов оружие и свадебный дар за победу над демоном Ниватакавачей.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-mpu-prapanca">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мпу Прапанча</h3>
+                  <p class="author-role">Буддийский настоятель и придворный историограф · <span class="tabular">XIV в.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Духовник двора Маджапахита, оставивший уникальное описание державы в годы её расцвета.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nagarakertagama">
+                  <div class="work-row">
+                    <span class="work-code">ИД-01.03</span>
+                    <a class="work-link" href="./works/mpu-prapanca-nagarakertagama.html">Нагаракертагама</a>
+                    <span class="work-meta">1365 · Поэма-хроника</span>
+                  </div>
+                  <p class="work-summary">Панегирик царю Хаям Вуруку: описание столицы, царских поездок, обрядов и вассальных земель архипелага.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-mpu-tantular">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мпу Тантулар</h3>
+                  <p class="author-role">Поэт-буддист эпохи Маджапахита · <span class="tabular">XIV в.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор религиозно-философской кавьи, сочетающей шиваизм и буддизм.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-sutasoma">
+                  <div class="work-row">
+                    <span class="work-code">ИД-01.04</span>
+                    <a class="work-link" href="./works/mpu-tantular-sutasoma.html">Сутасома</a>
+                    <span class="work-meta">ок. 1380 · Философская поэма (кавин)</span>
+                  </div>
+                  <p class="work-summary">История принца Сутасомы, отказавшегося от трона ради пути бодхисаттвы и укротившего людоеда-царя Порусады.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="id-malay-hikayat">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · XIV–XIX века</p>
+          <h2 class="section-title">Малайская хроника и хикаят</h2>
+          <p class="section-desc">Придворные хроники, героические повести и первые автобиографические тексты малайского мира.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-anon-malay">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Неизвестный автор (малайский мир)</h3>
+                  <p class="author-role">Придворная проза хикаят · <span class="tabular">XIV–XVII вв.</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Анонимные писцы малайских султанатов, закрепившие в прозе легенды и историю своих династий.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hikayat-raja-pasai">
+                  <div class="work-row">
+                    <span class="work-code">ИД-02.01</span>
+                    <a class="work-link" href="./works/anon-malay-hikayat-raja-pasai.html">Хикаят Раджа-раджа Пасаи</a>
+                    <span class="work-meta">ок. XIV в. · Хроника-хикаят</span>
+                  </div>
+                  <p class="work-summary">Старейшая малайская хроника о возникновении первого мусульманского государства Северной Суматры — султаната Самудра-Пасаи.</p>
+                </li>
+                <li class="work-item" id="work-hikayat-hang-tuah">
+                  <div class="work-row">
+                    <span class="work-code">ИД-02.02</span>
+                    <a class="work-link" href="./works/anon-malay-hikayat-hang-tuah.html">Хикаят Ханг Туах</a>
+                    <span class="work-meta">XVII в. · Героический эпос</span>
+                  </div>
+                  <p class="work-summary">Повесть о бесстрашном вожде Малакки и его верности султану, несмотря на несправедливую опалу.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-tun-sri-lanang">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Тун Шри Ланганг</h3>
+                  <p class="author-role">Бендахара и придворный редактор Джохора · <span class="tabular">1565–1659</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Высший сановник султаната, по приказу правителя приведший в порядок хронику малайских царей.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-sejarah-melayu">
+                  <div class="work-row">
+                    <span class="work-code">ИД-02.03</span>
+                    <a class="work-link" href="./works/tun-sri-lanang-sejarah-melayu.html">Седжарах Мелайю</a>
+                    <span class="work-meta">1612 · Династическая хроника</span>
+                  </div>
+                  <p class="work-summary">«Малайские родословия»: от легендарного происхождения царей от Александра Македонского до расцвета и падения Малаккского султаната.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-abdullah-munsyi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абдулла бин Абдул Кадир Мунши</h3>
+                  <p class="author-role">Писец, учитель и мемуарист · <span class="tabular">1796–1854</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Мунши Рэффлза и миссионеров, которого называют отцом новой малайской литературы за обращение к реальной жизни.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hikayat-abdullah">
+                  <div class="work-row">
+                    <span class="work-code">ИД-02.04</span>
+                    <a class="work-link" href="./works/abdullah-munsyi-hikayat-abdullah.html">Хикаят Абдулла</a>
+                    <span class="work-meta">1849 · Автобиография</span>
+                  </div>
+                  <p class="work-summary">Мемуары о детстве, Малакке, основании Сингапура и колониальных европейцах глазами малайского книжника.</p>
+                </li>
+                <li class="work-item" id="work-kisah-pelayaran-abdullah">
+                  <div class="work-row">
+                    <span class="work-code">ИД-02.05</span>
+                    <a class="work-link" href="./works/abdullah-munsyi-kisah-pelayaran-abdullah.html">Рассказ о плавании Абдуллы в Келантан</a>
+                    <span class="work-meta">1838 · Путевые записки</span>
+                  </div>
+                  <p class="work-summary">Описание морского путешествия вдоль восточного побережья Малайи с бытовыми наблюдениями и критикой нравов.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="id-classical-poetry">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · XIX век</p>
+          <h2 class="section-title">Гурундам, сайр и яванский ренессанс</h2>
+          <p class="section-desc">Придворная поэзия Риау и Суракарты: назидательные двустишия, романтические сказы и философия «безумного времени».</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-raja-ali-haji">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Раджа Али Хаджи</h3>
+                  <p class="author-role">Поэт, историк и грамматик Риау-Линггского султаната · <span class="tabular">ок. 1808–1873</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Основоположник малайской филологии, чьи труды заложили основу современного литературного языка.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-gurindam-dua-belas">
+                  <div class="work-row">
+                    <span class="work-code">ИД-03.01</span>
+                    <a class="work-link" href="./works/raja-ali-haji-gurindam-dua-belas.html">Гурундам Дуа Белас</a>
+                    <span class="work-meta">1847 · Назидательная поэма</span>
+                  </div>
+                  <p class="work-summary">Двенадцать глав двустиший о вере, долге, речи, дружбе и власти — свод малайской этики в афористичной форме.</p>
+                </li>
+                <li class="work-item" id="work-syair-abdul-muluk">
+                  <div class="work-row">
+                    <span class="work-code">ИД-03.02</span>
+                    <a class="work-link" href="./works/raja-ali-haji-syair-abdul-muluk.html">Сайр Абдул Мулук</a>
+                    <span class="work-meta">1846 · Поэма-сайр</span>
+                  </div>
+                  <p class="work-summary">Романтическая повесть о принце Абдул Мулуке, его любви, разлуке и испытаниях верности.</p>
+                </li>
+                <li class="work-item" id="work-tuhfat-al-nafis">
+                  <div class="work-row">
+                    <span class="work-code">ИД-03.03</span>
+                    <a class="work-link" href="./works/raja-ali-haji-tuhfat-al-nafis.html">Тухфат ан-Нафис</a>
+                    <span class="work-meta">1865 · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">«Драгоценный дар»: история малайских и буги-династий Риау и Джохора с XVII по XIX век.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-ronggowarsito">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Рангговарсито</h3>
+                  <p class="author-role">Придворный поэт и пророк Суракарты · <span class="tabular">1802–1873</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Последний великий поэт-пуджангга Явы, соединивший придворную мудрость и мистику.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-serat-kalatidha">
+                  <div class="work-row">
+                    <span class="work-code">ИД-03.04</span>
+                    <a class="work-link" href="./works/ronggowarsito-serat-kalatidha.html">Серат Калатидха</a>
+                    <span class="work-meta">ок. 1860 · Философская поэма</span>
+                  </div>
+                  <p class="work-summary">Размышление о «времени безумия», когда мир утратил порядок, а мудрому остаётся сохранять внутреннюю ясность.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-anon-surakarta">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Придворные поэты Суракарты</h3>
+                  <p class="author-role">Коллективное авторство при дворе Пакубувоно V · <span class="tabular">XIX в.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Группа учёных-поэтов, составившая энциклопедию яванской культуры.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-serat-centhini">
+                  <div class="work-row">
+                    <span class="work-code">ИД-03.05</span>
+                    <a class="work-link" href="./works/anon-surakarta-serat-centhini.html">Серат Центини</a>
+                    <span class="work-meta">1814 · Энциклопедический роман в стихах</span>
+                  </div>
+                  <p class="work-summary">Странствия юных героев по Яве, в которых собраны сведения об обрядах, религии, кухне, любви и эзотерике.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="id-awakening">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1911–1940 годы</p>
+          <h2 class="section-title">Пробуждение нации и роман «Балай Пустака»</h2>
+          <p class="section-desc">Рождение индонезийского романа: конфликт адата и свободы выбора, женская эмансипация и первые национальные вопросы.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-kartini">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Раден Адженг Картини</h3>
+                  <p class="author-role">Писательница и просветительница · <span class="tabular">1879–1904</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Яванская аристократка, чьи письма стали манифестом женского образования в колониальной Индонезии.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-habis-gelap">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.01</span>
+                    <a class="work-link" href="./works/kartini-habis-gelap.html">Из тьмы к свету</a>
+                    <span class="work-meta">1911 · Эпистолярная проза</span>
+                  </div>
+                  <p class="work-summary">Сборник писем голландским друзьям о праве девушек на учёбу, браке по принуждению и надеждах на обновление родины.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-merari-siregar">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мерари Сирегар</h3>
+                  <p class="author-role">Прозаик и переводчик, автор первого романа «Балай Пустака» · <span class="tabular">1896–1941</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Выходец из Северной Суматры, открывший тему трагедии традиционного брака.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-azab-dan-sengsara">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.02</span>
+                    <a class="work-link" href="./works/merari-siregar-azab-dan-sengsara.html">Азаб дан Сенгсара</a>
+                    <span class="work-meta">1920 · Роман</span>
+                  </div>
+                  <p class="work-summary">История юной пары, чью любовь разрушают обычаи, долги и сословные расчёты семьи.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-marah-rusli">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Марах Русли</h3>
+                  <p class="author-role">Писатель из Западной Суматры · <span class="tabular">1889–1968</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор «индонезийского Ромео и Джульетты», чья жизнь повторила конфликт его романа.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-sitti-nurbaya">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.03</span>
+                    <a class="work-link" href="./works/marah-rusli-sitti-nurbaya.html">Ситти Нурбайя</a>
+                    <span class="work-meta">1922 · Роман</span>
+                  </div>
+                  <p class="work-summary">Трагедия девушки, отданной в жёны богатому ростовщику, и её возлюбленного Самсулбахри на фоне Паданга.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-abdul-muis">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абдул Муис</h3>
+                  <p class="author-role">Журналист, политик и романист · <span class="tabular">1883–1959</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Деятель национального движения, поставивший в прозе вопрос об отчуждении от родной культуры.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-salah-asuhan">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.04</span>
+                    <a class="work-link" href="./works/abdul-muis-salah-asuhan.html">Салах Асухан</a>
+                    <span class="work-meta">1928 · Роман</span>
+                  </div>
+                  <p class="work-summary">Минангкабауский юноша Ханафи, воспитанный на западный лад, разрывается между европейской невестой и родным кругом.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-takdir">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Сутан Такдир Алисьяхбана</h3>
+                  <p class="author-role">Писатель, филолог и теоретик культуры · <span class="tabular">1908–1994</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Основатель журнала «Пуджангга Бару», сторонник модернизации языка и мышления.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-layar-terkembang">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.05</span>
+                    <a class="work-link" href="./works/takdir-layar-terkembang.html">Парус расправлен</a>
+                    <span class="work-meta">1936 · Роман</span>
+                  </div>
+                  <p class="work-summary">Две сестры — активистка Тути и мечтательная Мариам — по-разному видят женскую эмансипацию и судьбу нации.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-armijn-pane">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Армейн Пане</h3>
+                  <p class="author-role">Прозаик, критик и драматург · <span class="tabular">1908–1970</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из создателей «Пуджангга Бару», открывший психологический роман в индонезийской литературе.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-belenggu">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.06</span>
+                    <a class="work-link" href="./works/armijn-pane-belenggu.html">Бэленгу («Оковы»)</a>
+                    <span class="work-meta">1940 · Психологический роман</span>
+                  </div>
+                  <p class="work-summary">Врач Тоно, его холодная жена Тини и певица Юти: история разочарования и несбывшихся надежд.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-hamka">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хамка (Хаджи Абдул Малик Карим Амруллах)</h3>
+                  <p class="author-role">Писатель, богослов и общественный деятель · <span class="tabular">1908–1981</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Минангкабауский проповедник, чьи сентиментальные романы стали бестселлерами для всего малайского мира.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-di-bawah-lindungan-kabah">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.07</span>
+                    <a class="work-link" href="./works/hamka-di-bawah-lindungan-kabah.html">Под защитой Каабы</a>
+                    <span class="work-meta">1938 · Роман</span>
+                  </div>
+                  <p class="work-summary">Любовь юноши Хамида и Зайнаб, разделённых социальным неравенством, и их финал у стен Мекки.</p>
+                </li>
+                <li class="work-item" id="work-tenggelamnya-van-der-wijck">
+                  <div class="work-row">
+                    <span class="work-code">ИД-04.08</span>
+                    <a class="work-link" href="./works/hamka-tenggelamnya-van-der-wijck.html">Гибель корабля «Ван дер Вейк»</a>
+                    <span class="work-meta">1939 · Роман</span>
+                  </div>
+                  <p class="work-summary">История Зейнуддина и Хаяти, которым не позволяют быть вместе минангкабауские обычаи, и катастрофа на море.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="id-modern-poetry">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1930-е — 2000-е годы</p>
+          <h2 class="section-title">Поэзия XX века: от «Пуджангга Бару» до наших дней</h2>
+          <p class="section-desc">Рождение индонезийской лирики: романтизм, «Поколение 45», социальная поэзия и философская лирика конца века.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-amir-hamzah">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Амир Хамза</h3>
+                  <p class="author-role">Поэт «Пуджангга Бару» · <span class="tabular">1911–1946</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Принц из Лангката, вложивший в малайскую лирику суфийскую страсть и тоску по Богу.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nyanyi-sunyi">
+                  <div class="work-row">
+                    <span class="work-code">ИД-05.01</span>
+                    <a class="work-link" href="./works/amir-hamzah-nyanyi-sunyi.html">Ньяньи Суньи («Песни тишины»)</a>
+                    <span class="work-meta">1937 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Лирический цикл о любви, разлуке и поисках Божественного — вершина индонезийского романтизма.</p>
+                </li>
+                <li class="work-item" id="work-buah-rindu">
+                  <div class="work-row">
+                    <span class="work-code">ИД-05.02</span>
+                    <a class="work-link" href="./works/amir-hamzah-buah-rindu.html">Буа Ринду («Плоды тоски»)</a>
+                    <span class="work-meta">1941 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Ранние стихи принца о юношеской любви и тоске по родному краю.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-chairil-anwar">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хайрил Анвар</h3>
+                  <p class="author-role">Главный поэт «Поколения 45» · <span class="tabular">1922–1949</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Бунтарь, соединивший в стихах дерзость, экспрессию и ощущение близкой смерти.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-aku">
+                  <div class="work-row">
+                    <span class="work-code">ИД-05.03</span>
+                    <a class="work-link" href="./works/chairil-anwar-aku.html">Я («Aku»)</a>
+                    <span class="work-meta">1943 · Лирическое стихотворение</span>
+                  </div>
+                  <p class="work-summary">Манифест свободной личности, не желающей ни утешений, ни жалости, — визитная карточка автора.</p>
+                </li>
+                <li class="work-item" id="work-deru-campur-debu">
+                  <div class="work-row">
+                    <span class="work-code">ИД-05.04</span>
+                    <a class="work-link" href="./works/chairil-anwar-deru-campur-debu.html">Деру Чампур Дебу («Шум, смешанный с пылью»)</a>
+                    <span class="work-meta">1949 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Первый сборник поэта: стихи о войне, любви, одиночестве и творчестве.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-rendra">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Виллибрордус Суртсендра Рендра</h3>
+                  <p class="author-role">Поэт и драматург · <span class="tabular">1935–2009</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">«Павлин» индонезийской сцены, поэт-трибун, критиковавший власть и социальную несправедливость.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-blues-untuk-bonnie">
+                  <div class="work-row">
+                    <span class="work-code">ИД-05.05</span>
+                    <a class="work-link" href="./works/rendra-blues-untuk-bonnie.html">Блюз для Бонни</a>
+                    <span class="work-meta">1971 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Стихи, соединяющие ритмы блюза, образы улицы и нежную лирику любви.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-sapardi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Сапарди Джоко Дамоно</h3>
+                  <p class="author-role">Поэт и профессор литературы · <span class="tabular">1940–2020</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Мастер лаконичной философской лирики о времени, дожде и тишине.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hujan-bulan-juni">
+                  <div class="work-row">
+                    <span class="work-code">ИД-05.06</span>
+                    <a class="work-link" href="./works/sapardi-hujan-bulan-juni.html">Дождь в июне</a>
+                    <span class="work-meta">1994 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Собрание коротких стихов о любви и мимолётности, давших название знаменитому лирическому образу.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="id-modern-prose">
+        <div class="section-header">
+          <p class="section-kicker">Раздел VI · 1950–2010-е годы</p>
+          <h2 class="section-title">Современный индонезийский роман</h2>
+          <p class="section-desc">Революция, диктатура, колониальная память и новое поколение писателей, получившее международное признание.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-pramoedya">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Прамудья Ананта Тур</h3>
+                  <p class="author-role">Главный романист Индонезии XX века · <span class="tabular">1925–2006</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Узник лагеря Буру, создавший знаменитую тетралогию о рождении национального сознания.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-keluarga-gerilya">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.01</span>
+                    <a class="work-link" href="./works/pramoedya-keluarga-gerilya.html">Партизанская семья</a>
+                    <span class="work-meta">1950 · Роман</span>
+                  </div>
+                  <p class="work-summary">Судьба семьи в годы революции: предательство, подполье и цена независимости.</p>
+                </li>
+                <li class="work-item" id="work-bumi-manusia">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.02</span>
+                    <a class="work-link" href="./works/pramoedya-bumi-manusia.html">Земля людей</a>
+                    <span class="work-meta">1980 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">История яванского юноши Минке, любви к полукровке Аннелис и борьбы за достоинство в колониальной Ост-Индии.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-mochtar-lubis">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мохтар Лубис</h3>
+                  <p class="author-role">Журналист и прозаик · <span class="tabular">1922–2004</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Диссидент, прошедший тюрьму при Сукарно, открыто критиковавший коррупцию и авторитаризм.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-harimau-harimau">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.03</span>
+                    <a class="work-link" href="./works/mochtar-lubis-harimau-harimau.html">Харимау! Харимау!</a>
+                    <span class="work-meta">1975 · Роман-притча</span>
+                  </div>
+                  <p class="work-summary">Семь искателей смолы в джунглях Суматры сталкиваются с тигром и с собственными грехами.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-mangunwijaya">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Юсуф Бильярта Мангунвиджайя</h3>
+                  <p class="author-role">Католический священник, архитектор и писатель · <span class="tabular">1929–1999</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">«Ромо Мангун», защитник бедных кварталов Джокьякарты и автор исторической прозы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-burung-burung-manyar">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.04</span>
+                    <a class="work-link" href="./works/mangunwijaya-burung-burung-manyar.html">Птицы-маньяры</a>
+                    <span class="work-meta">1981 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">Судьба молодого человека, сражающегося на стороне голландцев против революции, и его поздний пересмотр убеждений.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-ahmad-tohari">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ахмад Тохари</h3>
+                  <p class="author-role">Прозаик из Центральной Явы · <span class="tabular">род. 1948</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, воспевающий деревенскую жизнь и её трагедии.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-ronggeng-dukuh-paruk">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.05</span>
+                    <a class="work-link" href="./works/ahmad-tohari-ronggeng-dukuh-paruk.html">Ронггенг из Дукух Парук</a>
+                    <span class="work-meta">1982 · Роман</span>
+                  </div>
+                  <p class="work-summary">Судьба юной танцовщицы Сринтил в нищей деревне, перемолотая политическими потрясениями 1965 года.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-ayu-utami">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Айу Утами</h3>
+                  <p class="author-role">Писательница и журналистка · <span class="tabular">род. 1968</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Одна из первых, кто открыто заговорил в литературе о теле, вере и политике после падения Сухарто.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-saman">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.06</span>
+                    <a class="work-link" href="./works/ayu-utami-saman.html">Саман</a>
+                    <span class="work-meta">1998 · Роман</span>
+                  </div>
+                  <p class="work-summary">Бывший священник-активист Саман и четыре подруги в городе, где личное неотделимо от политического.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-andrea-hirata">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Андреа Хирата</h3>
+                  <p class="author-role">Прозаик с острова Белитунг · <span class="tabular">род. 1967</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор самого читаемого индонезийского романа XXI века.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-laskar-pelangi">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.07</span>
+                    <a class="work-link" href="./works/andrea-hirata-laskar-pelangi.html">Радужные бойцы</a>
+                    <span class="work-meta">2005 · Роман</span>
+                  </div>
+                  <p class="work-summary">Десять детей из бедной деревни и их учительница, отстаивающие право на образование.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-eka-kurniawan">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Эка Курниаван</h3>
+                  <p class="author-role">Прозаик нового поколения · <span class="tabular">род. 1975</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, чьи романы сочетают магический реализм и политическую сатиру.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-cantik-itu-luka">
+                  <div class="work-row">
+                    <span class="work-code">ИД-06.08</span>
+                    <a class="work-link" href="./works/eka-kurniawan-cantik-itu-luka.html">Красота — это рана</a>
+                    <span class="work-meta">2002 · Роман</span>
+                  </div>
+                  <p class="work-summary">Сага проститутки Декэ Ю, восставшей из мёртвых спустя двадцать лет, и семьи, вобравшей всю историю страны.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание индонезийской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
